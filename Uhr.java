@@ -1,6 +1,6 @@
 /**
  * Klasse Uhr
- * Thema: 12. Uhr
+ * Thema: 12. Uhr (inkl. Substring getLand und getMarke)
  */
 public class Uhr {
     // Eigenschaften (Attribute)
@@ -15,7 +15,7 @@ public class Uhr {
         setDigital(false);
     }
 
-    // Vollstaendiger Konstruktor (05 / 10 mit this)
+    // Vollstaendiger Konstruktor (05 / 10)
     public Uhr(String marke, int durchmesser, boolean digital) {
         setMarke(marke);
         setDurchmesser(durchmesser);
@@ -41,9 +41,27 @@ public class Uhr {
         setDigital(false);
     }
 
-    // Get-Methoden (03)
+    // Thema 12: Substring-Methoden
+
+    // Liefert das Land (vor dem ersten Leerzeichen)
+    public String getLand() {
+        int pos = marke.indexOf(" ");
+        if (pos != -1) {
+            return marke.substring(0, pos);
+        } else {
+            System.out.println("Fehler: kein Leerzeichen in der Marke vorhanden!");
+            return marke;
+        }
+    }
+
+    // Liefert die eigentliche Marke (nach dem ersten Leerzeichen)
     public String getMarke() {
-        return marke;
+        int pos = marke.indexOf(" ");
+        if (pos != -1) {
+            return marke.substring(pos + 1);
+        } else {
+            return marke;
+        }
     }
 
     public int getDurchmesser() {
@@ -54,7 +72,7 @@ public class Uhr {
         return digital;
     }
 
-    // Set-Methoden mit 'this' (Thema 10)
+    // Set-Methoden mit this (10)
     public void setMarke(String marke) {
         this.marke = marke;
     }
@@ -67,8 +85,12 @@ public class Uhr {
         this.digital = digital;
     }
 
-    // Print-Methode (07)
+    // Print-Methode (07 / 11)
     public void printUhr() {
-        System.out.println(marke + " Uhr: " + durchmesser + " mm - " + digital);
+        if (digital == true) {
+            System.out.println(marke + " Uhr: " + durchmesser + " mm - ist digital");
+        } else {
+            System.out.println(marke + " Uhr: " + durchmesser + " mm - ist nicht digital");
+        }
     }
 }
