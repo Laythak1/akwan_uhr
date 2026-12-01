@@ -1,33 +1,36 @@
-
 /**
- * Write a description of class Uhr here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Klasse Uhr
+ * Thema: 12. Uhr
  */
-public class Uhr
-{
-    // instance variables - replace the example below with your own
-    private int x;
+public class Uhr {
+    // Eigenschaften (Attribute)
+    private String marke = "UNKN";
+    private int durchmesser = 0;
+    private boolean digital = false;
 
-    /**
-     * Constructor for objects of class Uhr
-     */
-    public Uhr()
-    {
-        // initialise instance variables
-        x = 0;
+    // Get-Methoden
+    public String getMarke() {
+        return marke;
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public int getDurchmesser() {
+        return durchmesser;
+    }
+
+    public boolean getDigital() {
+        return digital;
+    }
+
+    // Set-Methoden
+    public void setMarke(String neuMarke) {
+        marke = neuMarke;
+    }
+
+    public void setDurchmesser(int neuDurchmesser) {
+        durchmesser = neuDurchmesser;
+    }
+
+    public void setDigital(boolean neuDigital) {
+        digital = neuDigital;
     }
 }
