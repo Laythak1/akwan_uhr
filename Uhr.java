@@ -1,49 +1,51 @@
 /**
  * Klasse Uhr
- * Thema: 12. Uhr (inkl. Substring getLand und getMarke)
+ * Thema: 12. Uhr (inkl. Parameterpruefung & Fehlerkorrektur)
  */
 public class Uhr {
     // Eigenschaften (Attribute)
     private String marke = "UNKN";
-    private int durchmesser = 0;
+    private int durchmesser = 1;
     private boolean digital = false;
 
-    // Standard-Default-Konstruktor (05 / 09)
+    // Standard-Default-Konstruktor
     public Uhr() {
+        setDigital(false);
         setMarke("UNKN");
-        setDurchmesser(0);
-        setDigital(false);
+        setDurchmesser(10);
     }
 
-    // Vollstaendiger Konstruktor (05 / 10)
+    // Vollstaendiger Konstruktor (zuerst digital setzen wegen der Pruefung!)
     public Uhr(String marke, int durchmesser, boolean digital) {
+        setDigital(digital);
         setMarke(marke);
         setDurchmesser(durchmesser);
-        setDigital(digital);
     }
 
-    // Ueberladene Konstruktoren (08 / 09)
+    // Ueberladene Konstruktoren
     public Uhr(String marke, int durchmesser) {
+        setDigital(false);
         setMarke(marke);
         setDurchmesser(durchmesser);
-        setDigital(false);
     }
 
     public Uhr(String marke, boolean digital) {
-        setMarke(marke);
-        setDurchmesser(0);
         setDigital(digital);
+        setMarke(marke);
+        if (digital == true) {
+            setDurchmesser(1);
+        } else {
+            setDurchmesser(10);
+        }
     }
 
     public Uhr(String marke) {
-        setMarke(marke);
-        setDurchmesser(0);
         setDigital(false);
+        setMarke(marke);
+        setDurchmesser(10);
     }
 
-    // Thema 12: Substring-Methoden
-
-    // Liefert das Land (vor dem ersten Leerzeichen)
+    // Substring-Methoden (Thema 12)
     public String getLand() {
         int pos = marke.indexOf(" ");
         if (pos != -1) {
@@ -54,7 +56,6 @@ public class Uhr {
         }
     }
 
-    // Liefert die eigentliche Marke (nach dem ersten Leerzeichen)
     public String getMarke() {
         int pos = marke.indexOf(" ");
         if (pos != -1) {
@@ -64,6 +65,7 @@ public class Uhr {
         }
     }
 
+    // Get-Methoden
     public int getDurchmesser() {
         return durchmesser;
     }
@@ -72,20 +74,45 @@ public class Uhr {
         return digital;
     }
 
-    // Set-Methoden mit this (10)
+    // Set-Methoden
     public void setMarke(String marke) {
         this.marke = marke;
-    }
-
-    public void setDurchmesser(int durchmesser) {
-        this.durchmesser = durchmesser;
     }
 
     public void setDigital(boolean digital) {
         this.digital = digital;
     }
 
-    // Print-Methode (07 / 11)
+    // Thema 13 & 16b: Parameterpruefung mit Korrektur auf naechstgueltigen Grenzwert
+    public void setDurchmesser(int durchmesser) {
+        if (digital == true) {
+            // Digitaluhr: 1 bis 60 mm
+            if (durchmesser >= 1 && durchmesser <= 60) {
+                this.durchmesser = durchmesser;
+            } else {
+                System.out.println("Fehler: Durchmesser bei Digitaluhr muss zwischen 1 und 60 liegen!");
+                if (durchmesser < 1) {
+                    this.durchmesser = 1;
+                } else {
+                    this.durchmesser = 60;
+                }
+            }
+        } else {
+            // Analoge Uhr: 10 bis 100 mm
+            if (durchmesser >= 10 && durchmesser <= 100) {
+                this.durchmesser = durchmesser;
+            } else {
+                System.out.println("Fehler: Durchmesser bei analoger Uhr muss zwischen 10 und 100 liegen!");
+                if (durchmesser < 10) {
+                    this.durchmesser = 10;
+                } else {
+                    this.durchmesser = 100;
+                }
+            }
+        }
+    }
+
+    // Print-Methode (Thema 11)
     public void printUhr() {
         if (digital == true) {
             System.out.println(marke + " Uhr: " + durchmesser + " mm - ist digital");

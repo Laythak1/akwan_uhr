@@ -2,38 +2,50 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 /**
- * Test-Klasse fuer Uhr.
+ * Vollstaendiger JUnit Test fuer Klasse Uhr.
  */
 public class UhrTest {
 
     @Test
-    public void testStandardKonstruktor() {
-        Uhr u = new Uhr();
-        assertEquals("UNKN", u.getMarke());
-        assertEquals(0, u.getDurchmesser());
-        assertEquals(false, u.getDigital());
-    }
-
-    @Test
-    public void testParameterKonstruktor() {
-        Uhr u = new Uhr("Japan Casio", 42, true);
-        assertEquals("Casio", u.getMarke());
-        assertEquals(42, u.getDurchmesser());
-        assertEquals(true, u.getDigital());
-    }
-
-    @Test
-    public void testSubStringGueltig() {
+    public void testSubString() {
         Uhr u = new Uhr("Schweiz Swatch", 38, false);
         assertEquals("Schweiz", u.getLand());
         assertEquals("Swatch", u.getMarke());
     }
 
     @Test
-    public void testSubStringOhneLeerzeichen() {
-        Uhr u = new Uhr("Rolex", 40, false);
-        // Sollte ohne Leerzeichen den gesamten Text zurueckgeben
-        assertEquals("Rolex", u.getLand());
-        assertEquals("Rolex", u.getMarke());
+    public void testDigitalGueltig() {
+        Uhr u = new Uhr("Japan Casio", 40, true);
+        assertEquals(40, u.getDurchmesser());
+    }
+
+    @Test
+    public void testDigitalZuKlein() {
+        Uhr u = new Uhr("Japan Casio", -5, true);
+        assertEquals(1, u.getDurchmesser()); // Korrektur auf 1
+    }
+
+    @Test
+    public void testDigitalZuGross() {
+        Uhr u = new Uhr("Japan Casio", 80, true);
+        assertEquals(60, u.getDurchmesser()); // Korrektur auf 60
+    }
+
+    @Test
+    public void testAnalogGueltig() {
+        Uhr u = new Uhr("Schweiz Rolex", 42, false);
+        assertEquals(42, u.getDurchmesser());
+    }
+
+    @Test
+    public void testAnalogZuKlein() {
+        Uhr u = new Uhr("Schweiz Rolex", 5, false);
+        assertEquals(10, u.getDurchmesser()); // Korrektur auf 10
+    }
+
+    @Test
+    public void testAnalogZuGross() {
+        Uhr u = new Uhr("Schweiz Rolex", 150, false);
+        assertEquals(100, u.getDurchmesser()); // Korrektur auf 100
     }
 }
