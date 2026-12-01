@@ -8,6 +8,20 @@ public class Uhr {
     private int durchmesser = 0;
     private boolean digital = false;
 
+    // Standard-Default-Konstruktor (Thema 05)
+    public Uhr() {
+        setMarke("UNKN");
+        setDurchmesser(0);
+        setDigital(false);
+    }
+
+    // Konstruktor mit allen Parametern (Thema 05)
+    public Uhr(String neuMarke, int neuDurchmesser, boolean neuDigital) {
+        setMarke(neuMarke);
+        setDurchmesser(neuDurchmesser);
+        setDigital(neuDigital);
+    }
+
     // Get-Methoden
     public String getMarke() {
         return marke;
