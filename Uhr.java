@@ -8,14 +8,14 @@ public class Uhr {
     private int durchmesser = 1;
     private boolean digital = false;
 
-    // Standard-Default-Konstruktor
+    // Stndr 
     public Uhr() {
         setDigital(false);
         setMarke("UNKN");
         setDurchmesser(10);
     }
 
-    // Vollstaendiger Konstruktor (zuerst digital setzen wegen der Pruefung!)
+    // Vollstaendiger Konst 
     public Uhr(String marke, int durchmesser, boolean digital) {
         setDigital(digital);
         setMarke(marke);
@@ -45,7 +45,7 @@ public class Uhr {
         setDurchmesser(10);
     }
 
-    // Substring-Methoden (Thema 12)
+    // Substring m
     public String getLand() {
         int pos = marke.indexOf(" ");
         if (pos != -1) {
@@ -65,7 +65,7 @@ public class Uhr {
         }
     }
 
-    // Get-Methoden
+    // Get-M
     public int getDurchmesser() {
         return durchmesser;
     }
@@ -74,7 +74,7 @@ public class Uhr {
         return digital;
     }
 
-    // Set-Methoden
+    // set m
     public void setMarke(String marke) {
         this.marke = marke;
     }
@@ -83,7 +83,7 @@ public class Uhr {
         this.digital = digital;
     }
 
-    // Thema 13 & 16b: Parameterpruefung mit Korrektur auf naechstgueltigen Grenzwert
+     
     public void setDurchmesser(int durchmesser) {
         if (digital == true) {
             // Digitaluhr: 1 bis 60 mm
@@ -112,7 +112,7 @@ public class Uhr {
         }
     }
 
-    // Print-Methode (Thema 11)
+    
     public void printUhr() {
         if (digital == true) {
             System.out.println(marke + " Uhr: " + durchmesser + " mm - ist digital");

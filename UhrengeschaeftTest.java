@@ -32,7 +32,7 @@ public class UhrengeschaeftTest
         g.hinzufugen(new Uhr("Schweiz Rolex", 40, false));
         assertEquals(3, g.anzUhr());
 
-        // 4. Hinzufuegen darf die Anzahl nicht erhoehen
+        // 4. Hinzufuegen arf die Anzahl nicht erhoehen
         g.hinzufugen(new Uhr("USA Timex", 30, true));
         assertEquals(3, g.anzUhr());
     }
@@ -62,7 +62,7 @@ public class UhrengeschaeftTest
         Uhrengeschaeft g = new Uhrengeschaeft();
         assertEquals(999999, g.minDurchmesser());
 
-        // Min an Position 1
+        // Min an positon 1
         g.hinzufugen(new Uhr("A", 20, false));
         g.hinzufugen(new Uhr("B", 40, false));
         g.hinzufugen(new Uhr("C", 50, false));
@@ -95,7 +95,7 @@ public class UhrengeschaeftTest
         Uhrengeschaeft g = new Uhrengeschaeft();
         assertEquals(-9999, g.maxDurchmesserOhneDigital());
 
-        // Nur digitale Uhren
+        // ur digitale Uhren
         Uhrengeschaeft gDig = new Uhrengeschaeft();
         gDig.hinzufugen(new Uhr("Dig1", 30, true));
         gDig.hinzufugen(new Uhr("Dig2", 40, true));
